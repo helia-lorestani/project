@@ -8,7 +8,7 @@ const ClientNavbar = () => {
   const accentColor = "text-teal-400";
 
   return (
-    <header className="fixed w-full z-10 bg-dark-bg/90 backdrop-blur-sm shadow-md">
+    <header className="fixed w-full z-10 bg-gray-700">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
         <Link href="/" className={`${accentColor} text-3xl font-bold`}>
           🌊
@@ -36,8 +36,25 @@ const ClientNavbar = () => {
               </span>
             )}
           </Link>
-
-          <div className="w-8 h-8 rounded-full bg-gray-500 cursor-pointer"></div>
+          <Link href="/register">
+            <div className="w-8 h-8 rounded-full bg-gray-500 cursor-pointer flex justify-center ">
+              <svg
+                className="w-7 h-7 text-gray-800 dark:text-white"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm-2 9a4 4 0 0 0-4 4v1a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-1a4 4 0 0 0-4-4h-4Z"
+                  clipRule="evenodd"
+                />
+              </svg>
+            </div>
+          </Link>
         </div>
       </nav>
     </header>

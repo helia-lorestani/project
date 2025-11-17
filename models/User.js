@@ -1,0 +1,26 @@
+import mongoose from "mongoose";
+
+const UserSchema = new mongoose.Schema({
+  email: {
+    type: String,
+    required: [true, "Please provide an email."],
+    unique: true,
+    trim: true,
+  },
+  password: {
+    type: String,
+    required: [true, "Please provide a password."],
+    minlength: 6,
+  },
+  username: {
+    type: String,
+    required: false,
+    trim: true,
+  },
+  createdAt: {
+    type: Date,
+    default: Date.now,
+  },
+});
+
+export default mongoose.models.User || mongoose.model("User", UserSchema);

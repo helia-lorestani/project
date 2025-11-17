@@ -1,8 +1,16 @@
+"use client";
+
 import products from "../data/products.json";
 import ProductCard from "../components/ProductCard";
+import { useState } from "react";
 
 export default function Home() {
-  const Products = products.slice(0, 4);
+  const [showAll, setShowAll] = useState(false);
+  const Products = showAll ? products : products.slice(0, 4);
+  const handleViewAllClick = (e) => {
+    e.preventDefault();
+    setShowAll(true);
+  };
 
   return (
     <div>
@@ -28,12 +36,15 @@ export default function Home() {
       <section className="max-w-7xl mx-auto px-4 pb-16">
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-3xl font-bold">Brand New</h2>
-          <a
-            href="/shop"
-            className="text-accent hover:underline flex items-center"
-          >
-            View All Collection →
-          </a>
+          {!showAll && (
+            <a
+              href="#"
+              onClick={handleViewAllClick}
+              className="text-accent hover:underline flex items-center cursor-pointer"
+            >
+              View All Collection →
+            </a>
+          )}
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {Products.map((product) => (
